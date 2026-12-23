@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mystery Signing</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd21f">
+<meta name="description" content="One host, one secret Premier League player. Ask yes or no questions and get him first.">
+<link rel="icon" href="shirt.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Saira:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Start screen -->
+<main id="home" class="home">
+  <div class="intro">
+    <h1>Mystery Signing</h1>
+    <p class="lead">One host picks a player. Every team races to work out who, with yes or no questions.</p>
+    <form id="joinForm" class="card">
+      <label for="code">Game code</label>
+      <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" class="codebox">
+      <div id="joinStep" hidden>
+        <div id="existing"></div>
+        <label for="teamName" id="teamLabel">Team name</label>
+        <input id="teamName" maxlength="20" autocomplete="off">
+      </div>
+      <button class="main" id="joinBtn">Join game</button>
+      <p class="err" id="joinErr" role="alert"></p>
+    </form>
+    <button id="hostBtn" class="second">Host a new game</button>
+    <button id="resume" class="link" hidden></button>
+  </div>
+  <img class="bigshirt" src="shirt.svg" alt="A blue football shirt with a question mark where the number should be">
+</main>
+
+<!-- In a game -->
+<div id="game" hidden>
+  <header>
+    <div class="bar">
+      <button id="leave" class="link">Leave</button>
+      <strong id="title"></strong>
+      <span id="clock" role="timer"></span>
+    </div>
+    <p id="offline" hidden>Connection lost. Reconnecting…</p>
+  </header>
+
+  <div class="cols">
+    <main>
+      <!-- Host: waiting room and player picker -->
+      <section id="hLobby" hidden>
+        <div class="invite">
+          <div><span>Game code</span><b id="bigCode"></b></div>
+          <div class="share"><span id="joinUrl"></span><button id="copy" class="second">Copy invite link</button></div>
+        </div>
+        <h2>Pick your mystery player</h2>
+        <label for="pool">Player pool</label>
+        <select id="pool"></select>
+        <div id="picker">
+          <label for="hSearch">Search by name</label>
+          <input id="hSearch" autocomplete="off" placeholder="Start typing a name" role="combobox" aria-expanded="false" aria-controls="hList">
+          <ul id="hList" class="list" role="listbox"></ul>
+          <button id="random" class="second">Pick one for me</button>
+        </div>
+        <div id="picked" class="picked" hidden>
+          <img src="shirt.svg" alt=""><div><b id="pickedName"></b><span id="pickedSub"></span></div><button id="unpick" class="link">Change</button>
+        </div>
+        <label for="mins">Time limit</label>
+        <select id="mins"><option value="3">3 minutes</option><option value="5" selected>5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="0">No limit</option></select>
+        <button id="start" class="main">Start the round</button>
+        <p class="err" id="hErr" role="alert"></p>
+      </section>
+
+      <!-- Host: answering -->
+      <section id="hLive" hidden>
+        <div id="facts" class="facts"></div>
+        <h2 id="queueTitle"></h2>
+        <div id="queue"></div>
+        <details id="doneBox"><summary>Answered questions</summary><ul id="done" class="log"></ul></details>
+        <button id="end" class="second">End round and reveal</button>
+      </section>
+
+      <!-- Team: waiting -->
+      <section id="tLobby" class="wait" hidden>
+        <img src="shirt.svg" alt="">
+        <h2 id="waitTitle"></h2>
+        <p id="waitText"></p>
+      </section>
+
+      <!-- Team: playing -->
+      <section id="tLive" hidden>
+        <div class="worth"><b id="worth"></b><span id="worthText"></span></div>
+        <div id="play">
+          <form id="askForm">
+            <label for="ask">Ask a yes or no question</label>
+            <div class="row"><input id="ask" maxlength="120" autocomplete="off" placeholder="Has he played for Chelsea?"><button class="main" id="askBtn">Ask</button></div>
+            <div id="ideas" class="ideas"></div>
+          </form>
+          <form id="guessForm">
+            <label for="guess">Know who it is?</label>
+            <input id="guess" autocomplete="off" placeholder="Search for a player" role="combobox" aria-expanded="false" aria-controls="gList">
+            <ul id="gList" class="list" role="listbox"></ul>
+            <div id="confirm" class="confirm" hidden><p>Guess <b id="confirmName"></b>?</p><button type="button" id="yesGuess" class="main">Lock it in</button><button type="button" id="noGuess" class="link">Cancel</button></div>
+          </form>
+          <p class="err" id="tErr" role="alert"></p>
+        </div>
+        <div id="gotit" class="gotit" hidden></div>
+        <h2>Your answers</h2>
+        <ul id="mine" class="log"></ul>
+      </section>
+
+      <!-- Everyone: reveal -->
+      <section id="over" hidden>
+        <div class="reveal"><div class="shirtname"><img src="shirt-blank.svg" alt=""><b id="shirtText"></b></div><div><p>The mystery player was</p><h2 id="revealName"></h2><div id="revealFacts" class="facts plain"></div></div></div>
+        <button id="again" class="main" hidden>Set up the next round</button>
+        <p id="waitNext" hidden>Waiting for the host to start the next round.</p>
+      </section>
+    </main>
+
+    <aside><h2 id="tableTitle">Teams</h2><ol id="table"></ol></aside>
+  </div>
+</div>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
